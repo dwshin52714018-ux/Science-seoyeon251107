@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>과학의 유용성 | Wonder of Science</title>
+  <meta name="description" content="고등학생을 위한 과학의 유용성: 일상, 사회, 진로까지 한 번에 보기" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#070A1A;
+      --ink:#E8ECFF;
+      --muted:#AEB7D9;
+      --accent:#6AD5FF;
+      --accent2:#9D7BFF;
+      --card:#0E1333AA;
+      --cardSolid:#11183F;
+      --glow: 0 0 24px rgba(106,213,255,.45), 0 0 48px rgba(157,123,255,.25);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 80% -10%, #1B2150 0%, #0B0F27 45%, #070A1A 100%);color:var(--ink);font-family:'Noto Sans KR','Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:var(--accent)}
+    img{max-width:100%;display:block;border-radius:12px}
+    .container{width:min(1100px,92vw);margin-inline:auto}
+    nav{
+      position:sticky;top:0;z-index:30;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, #0E1333EE, #0E133300);
+      border-bottom:1px solid #2A3270;
+    }
+    nav .row{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .brand .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--glow)}
+    .navlinks{display:flex;gap:18px;flex-wrap:wrap}
+    .navlinks a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);border:1px solid #2A3270}
+    .navlinks a:hover{border-color:var(--accent);box-shadow:var(--glow)}
+    header.hero{
+      position:relative;isolation:isolate;overflow:hidden
+    }
+    .hero .bg{
+      position:absolute;inset:-2px;z-index:-2;
+      background:
+       url('https://source.unsplash.com/1600x900/?stars,nebula,space') center/cover no-repeat,
+       radial-gradient(1200px 800px at 70% 10%, #1C2256 0%, #0B0F27 40%, #070A1A 100%);
+      filter:saturate(1.1) brightness(.9);
+      opacity:.55
+    }
+    .hero .overlay{
+      position:absolute;inset:0;z-index:-1;
+      background: radial-gradient(700px 400px at 20% 30%, rgba(106,213,255,.25), transparent 60%),
+                  radial-gradient(600px 500px at 80% 30%, rgba(157,123,255,.2), transparent 65%);
+      mix-blend:screen
+    }
+    .hero .content{padding:92px 0 64px}
+    .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font-size:.9rem}
+    h1{font-size:clamp(1.9rem, 4vw + .8rem, 3.6rem);line-height:1.15;margin:.3rem 0 1rem}
+    .lead{color:var(--muted);font-size:1.05rem;max-width:65ch}
+    .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#061229;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;
+      box-shadow:var(--glow)
+    }
+    .btn.secondary{background:#121942;border:1px solid #2A3270;color:var(--ink);box-shadow:none}
+    section{padding:56px 0}
+    .grid{display:grid;gap:18px}
+    .g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:900px){.g-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:680px){.g-3,.g-2{grid-template-columns:1fr}}
+    .card{
+      background:linear-gradient(180deg,#0F1441CC,#0B1038CC);
+      border:1px solid #2A3270;border-radius:var(--radius);padding:18px;box-shadow:var(--glow);position:relative;overflow:hidden
+    }
+    .card::after{
+      content:"";position:absolute;inset:auto -40% -40% auto;width:180px;height:180px;border-radius:50%;
+      background:radial-gradient(closest-side,rgba(106,213,255,.15),transparent);
+      transform:translate(40%,40%);
+      pointer-events:none
+    }
+    h2{font-size:clamp(1.4rem, 2.5vw + .6rem, 2rem);margin:0 0 14px}
+    h3{margin:10px 0}
+    .badge{display:inline-flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+    .badge .b{padding:2px 8px;border:1px solid #2A3270;border-radius:999px}
+    .gallery img{aspect-ratio:16/9;object-fit:cover}
+    .pill{display:inline-block;padding:6px 10px;border:1px solid #2A3270;border-radius:999px;color:var(--muted);margin:2px 6px 0 0;font-size:.85rem}
+    .mini{font-size:.95rem;color:var(--muted)}
+    .table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #2A3270;border-radius:12px;overflow:hidden}
+    .table th,.table td{padding:12px 14px;border-bottom:1px solid #2A327022}
+    .table th{background:#131A47;text-align:left}
+    .table tr:last-child td{border-bottom:none}
+    details{
+      background:#0D133B;border:1px solid #2A3270;border-radius:12px;padding:12px 14px
+    }
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:600}
+    .foot{color:#9BA5D6;font-size:.9rem;border-top:1px dashed #2A3270;padding-top:24px;margin-top:16px}
+    .quiz{display:grid;gap:12px}
+    .quiz .choice{display:block;padding:12px 14px;border:1px solid #2A3270;border-radius:12px;background:#121942;cursor:pointer}
+    .quiz .choice.correct{outline:2px solid #27E7A0}
+    .quiz .choice.wrong{outline:2px solid #FF6A8B}
+    .note{font-size:.9rem;color:#9BB1FF}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#121942;border:1px solid #2A3270}
+    .sr-only{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  </style>
+</head>
+<body>
+  <nav aria-label="주요 메뉴">
+    <div class="container row">
+      <div class="brand"><span class="dot" aria-hidden="true"></span> Wonder of Science</div>
+      <div class="navlinks">
+        <a href="#why">왜 유용할까</a>
+        <a href="#fields">분야별 한눈에</a>
+        <a href="#everyday">일상의 과학</a>
+        <a href="#lab">간단 실험</a>
+        <a href="#career">진로</a>
+        <a href="#quiz">미니 퀴즈</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="bg" role="img" aria-label="별과 성운으로 가득한 우주 배경"></div>
+    <div class="overlay"></div>
+    <div class="container content">
+      <p class="kicker">Science for Everyday Life</p>
+      <h1>과학은 <em>문제를 푸는 언어</em>입니다</h1>
+      <p class="lead">
+        고등학교에서 배우는 과학은 교과서를 넘어 우리의 건강, 환경, 기술, 그리고 더 나은 선택에 직접 연결됩니다.
+        이 페이지에서 과학의 유용성을 <strong>쉽게</strong> 그리고 <strong>재미있게</strong> 확인해 보세요.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#everyday">바로 살펴보기</a>
+        <a class="btn secondary" href="#fields" aria-label="분야별로 보기">분야별 보기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 왜 유용한가 -->
+    <section id="why" class="container">
+      <div class="badge">
+        <span class="b">증거 기반 사고</span>
+        <span class="b">문제 해결</span>
+        <span class="b">미래 역량</span>
+      </div>
+      <h2>왜 과학이 유용할까?</h2>
+      <div class="grid g-3">
+        <article class="card">
+          <h3>더 나은 선택을 돕는다</h3>
+          <p>백신, 영양, 운동처럼 건강 정보를 접할 때 가설-증거-검증의 사고틀은
+             미신과 사실을 구분하게 해 줍니다.</p>
+          <div class="mini">키워드: 통계, 인과, 리스크</div>
+        </article>
+        <article class="card">
+          <h3>세상을 설계하는 언어</h3>
+          <p>에너지 효율 높은 건물, 안전한 교통, 친환경 소재까지.
+             과학 원리는 <b>설계 기준</b>이자 혁신의 출발점입니다.</p>
+          <div class="mini">키워드: 모델링, 최적화, 지속가능성</div>
+        </article>
+        <article class="card">
+          <h3>불확실성을 다루는 힘</h3>
+          <p>완벽한 정답이 없을 때, 과학은 <i>가능성이 높은 해</i>를 찾는 체계를 제공합니다.
+             실험과 데이터로 결정을 더 명확하게.</p>
+          <div class="mini">키워드: 확률, 오차, 재현성</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 분야별 -->
+    <section id="fields" class="container">
+      <h2>분야별 한눈에 보기</h2>
+      <div class="grid g-3">
+        <div class="card">
+          <img src="https://source.unsplash.com/800x500/?physics,magnet" alt="자석과 물리 실험" />
+          <h3>물리</h3>
+          <p>힘·에너지·파동은 모든 기술의 기반. 반도체, MRI, 위성항법도 물리에서 시작됐습니다.</p>
+          <span class="pill">역학</span><span class="pill">전자기학</span><span class="pill">양자</span>
+        </div>
+        <div class="card">
+          <img src="https://source.unsplash.com/800x500/?chemistry,lab" alt="화학 실험" />
+          <h3>화학</h3>
+          <p>신소재·의약·배터리의 핵심. 분자의 구조를 바꾸면 성질도 바뀝니다.</p>
+          <span class="pill">결합</span><span class="pill">반응속도</span><span class="pill">전기화학</span>
+        </div>
+        <div class="card">
+          <img src="https://source.unsplash.com/800x500/?biology,cell" alt="세포와 생물학" />
+          <h3>생명과학</h3>
+          <p>세포·유전자·신경. 건강관리, 바이오의약, 뇌-컴퓨터 인터페이스까지 연결됩니다.</p>
+          <span class="pill">유전</span><span class="pill">항상성</span><span class="pill">진화</span>
+        </div>
+        <div class="card">
+          <img src="https://source.unsplash.com/800x500/?earth,climate" alt="지구 환경" />
+          <h3>지구·환경</h3>
+          <p>기후 변화 이해와 대응, 재난 예측, 자원 순환 설계에 꼭 필요합니다.</p>
+          <span class="pill">기후</span><span class="pill">지질</span><span class="pill">수문</span>
+        </div>
+        <div class="card">
+          <img src="https://source.unsplash.com/800x500/?astronomy,galaxy" alt="천문 우주" />
+          <h3>천문·우주</h3>
+          <p>우주 관측 기술은 통신·GPS·영상처리 기술 발전의 촉매가 됩니다.</p>
+          <span class="pill">스펙트럼</span><span class="pill">중력</span><span class="pill">외계행성</span>
+        </div>
+        <div class="card">
+          <img src="https://source.unsplash.com/800x500/?data,computer" alt="데이터와 컴퓨팅" />
+          <h3>데이터·AI</h3>
+          <p>실험-관측 데이터를 분석해 법칙을 찾고, 모델로 예측을 만듭니다. 윤리도 함께!</p>
+          <span class="pill">통계</span><span class="pill">시뮬레이션</span><span class="pill">AI 윤리</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 일상의 과학 -->
+    <section id="everyday" class="container">
+      <h2>일상 속 과학의 유용성</h2>
+      <div class="grid g-2">
+        <div class="card">
+          <h3>스마트폰은 작은 과학 박물관</h3>
+          <ul>
+            <li><b>가속도계·자이로</b>: 운동량·각속도 센서</li>
+            <li><b>카메라</b>: 광학, 이미지센서의 반도체 물리</li>
+            <li><b>배터리</b>: 리튬이온의 산화·환원 반응</li>
+            <li><b>네비게이션</b>: 위성 물리·상대성이론 보정</li>
+          </ul>
+          <p class="note">한 제품에 물리·화학·수학·지구과학이 모두 들어가요.</p>
+        </div>
+        <div class="card">
+          <h3>환경을 지키는 과학적 사고</h3>
+          <table class="table" aria-label="환경 선택 비교 표">
+            <thead><tr><th>상황</th><th>과학적 판단 기준</th><th>더 나은 선택</th></tr></thead>
+            <tbody>
+              <tr><td>텀블러 vs 일회용컵</td><td>전 과정 탄소발자국(LCA)</td><td>50~100회 이상 재사용 시 텀블러 유리</td></tr>
+              <tr><td>대중교통 vs 자가용</td><td>인당 에너지 소모</td><td>도심 통근은 대중교통이 평균 유리</td></tr>
+              <tr><td>LED 교체</td><td>광효율(lm/W)·수명</td><td>전기요금·교체횟수 절감</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gallery grid g-3" style="margin-top:12px">
+        <img src="https://source.unsplash.com/600x400/?laboratory,light" alt="실험실 조명" />
+        <img src="https://source.unsplash.com/600x400/?battery,technology" alt="배터리 셀" />
+        <img src="https://source.unsplash.com/600x400/?public,transport" alt="대중교통" />
+      </div>
+      <p class="mini">이미지 출처: Unsplash/Pixabay (저작권 무료)</p>
+    </section>
+
+    <!-- 집에서 하는 간단 실험 -->
+    <section id="lab" class="container">
+      <h2>집에서 가능한 <span class="chip">안전한</span> 미니 실험</h2>
+      <div class="grid g-3">
+        <div class="card">
+          <h3>표면장력 보기</h3>
+          <p>물 한 컵, 동전, 스포이드. 물방울을 동전 위에 떨어뜨리며 몇 방울까지 돔 형태를 유지하는지 관찰.</p>
+          <ul class="mini"><li>개념: 분자 간 응집력</li><li>팁: 비누 한 방울을 떨어뜨려 차이 비교</li></ul>
+        </div>
+        <div class="card">
+          <h3>자연 pH 지시약</h3>
+          <p>적양배추 삶은 물을 지시약으로 사용. 레몬즙(산), 베이킹소다물(염기)과 색 변화를 비교.</p>
+          <ul class="mini"><li>개념: 산·염기, 지시약</li><li>안전: 고무장갑 착용 권장</li></ul>
+        </div>
+        <div class="card">
+          <h3>그림자 길이로 태양 고도 추정</h3>
+          <p>막대와 줄자만으로 정오 무렵 그림자 길이를 재고 삼각비로 고도를 계산.</p>
+          <ul class="mini"><li>개념: 기하·지구운동</li><li>팁: 날짜별 변화를 기록해 그래프화</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 진로 -->
+    <section id="career" class="container">
+      <h2>과학 → 진로로 이어지는 길</h2>
+      <div class="grid g-3">
+        <div class="card">
+          <h3>의·생명</h3>
+          <p>의사, 연구원, 임상공학사, 바이오데이터 분석가</p>
+          <p class="mini">관심 과목: 생명과학·화학·통계</p>
+        </div>
+        <div class="card">
+          <h3>공학·소재</h3>
+          <p>반도체·배터리·친환경소재 엔지니어, 로봇 개발</p>
+          <p class="mini">관심 과목: 물리·화학·기술가정</p>
+        </div>
+        <div class="card">
+          <h3>지구·우주·데이터</h3>
+          <p>기상, 위성·원격탐사, 데이터과학자, 과학커뮤니케이터</p>
+          <p class="mini">관심 과목: 지구과학·정보·수학</p>
+        </div>
+      </div>
+      <details style="margin-top:12px">
+        <summary>선택 과목·활동 추천 (펼치기)</summary>
+        <ul>
+          <li>탐구실험 동아리(연구계획서-실험-보고서 전체 과정 경험)</li>
+          <li>공학설계 대회(문제정의→아이디어→프로토타입→테스트)</li>
+          <li>오픈데이터 분석(기상청/환경부 데이터로 간단한 시각화)</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 퀴즈 -->
+    <section id="quiz" class="container">
+      <h2>3문제로 확인하는 미니 퀴즈</h2>
+      <div class="card">
+        <p class="mini">정답을 클릭하면 즉시 피드백이 나옵니다.</p>
+        <div class="quiz" role="group" aria-labelledby="q1">
+          <h3 id="q1">Q1. LED 전구가 유용한 주된 이유는?</h3>
+          <button class="choice" data-correct="false">빛이 몽환적으로 예쁘다</button>
+          <button class="choice" data-correct="true">전력 대비 광출력이 크고 수명이 길다</button>
+          <button class="choice" data-correct="false">매우 무거워 흔들리지 않는다</button>
+        </div>
+        <hr style="border-color:#2A3270;opacity:.4" />
+        <div class="quiz" role="group" aria-labelledby="q2">
+          <h3 id="q2">Q2. 과학적 의사결정에서 가장 중요한 것은?</h3>
+          <button class="choice" data-correct="false">권위자의 말</button>
+          <button class="choice" data-correct="true">재현 가능한 증거와 데이터</button>
+          <button class="choice" data-correct="false">좋은 느낌</button>
+        </div>
+        <hr style="border-color:#2A3270;opacity:.4" />
+        <div class="quiz" role="group" aria-labelledby="q3">
+          <h3 id="q3">Q3. 스마트폰 위치 정보 정확도 향상에 기여하는 이론은?</h3>
+          <button class="choice" data-correct="false">열역학 제2법칙</button>
+          <button class="choice" data-correct="true">상대성이론 보정</button>
+          <button class="choice" data-correct="false">멘델의 유전법칙</button>
+        </div>
+        <p id="score" class="foot" aria-live="polite">점수: 0/3</p>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="container">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>이미지 저작권은 안전한가요?</summary>
+        <p>이 페이지는 Unsplash/Pixabay 랜덤 이미지를 사용합니다. 교육·비상업적 용도로 자유롭게 사용할 수 있습니다(출처 표기 권장).</p>
+      </details>
+      <details>
+        <summary>학교 발표 자료로 써도 되나요?</summary>
+        <p>네. 자유롭게 수정·배포하세요. 필요하면 PPT용 슬라이드 버전도 만들어 드릴 수 있어요.</p>
+      </details>
+    </section>
+
+    <section class="container foot">
+      <p>© 2025 Wonder of Science · 과학의 신비로움과 유용성을 함께 탐구해요.</p>
+    </section>
+  </main>
+
+  <script>
+    // 간단한 퀴즈 인터랙션
+    (function(){
+      let score=0, answered=0;
+      const scoreEl=document.getElementById('score');
+      document.querySelectorAll('.quiz').forEach(group=>{
+        group.addEventListener('click', e=>{
+          const btn=e.target.closest('.choice'); if(!btn) return;
+          if(btn.dataset.locked) return; // 이미 선택
+          const correct = btn.dataset.correct==="true";
+          btn.dataset.locked = "1";
+          answered++;
+          if(correct){ score++; btn.classList.add('correct'); }
+          else{ btn.classList.add('wrong'); }
+          scoreEl.textContent = `점수: ${score}/3`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
